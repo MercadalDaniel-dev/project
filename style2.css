@@ -1,0 +1,118 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  /* Remove flex centering for chatbot floating */
+}
+
+.chat-container {
+  background: #fff;
+  border-radius: 10px;
+  width: 400px;
+  height: 600px; /* Fixed height */
+  max-height: 90vh;
+  min-height: 400px; /* Optional: minimum height */
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: fixed;
+  bottom: 100px;
+  right: 32px;
+  z-index: 9999;
+}
+
+.chat-header {
+  background: #0d6efd;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  min-height: 0; /* Ensures flexbox works with overflow */
+  max-height: 100%;
+}
+
+.chat-message {
+  margin: 0.5rem 0;
+}
+
+.user {
+  text-align: right;
+  color: #0d6efd;
+}
+
+.bot {
+  text-align: left;
+  color: #212529;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  font-size: 1rem;
+}
+
+.chat-input button {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+}
+
+.chatbot-launcher {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 9999;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.chatbot-launcher img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.chatbot-launcher:hover img {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transform: scale(1.07);
+}
+
+.chatbot-container-wrapper {
+  position: fixed;
+  bottom: 100px;
+  right: 32px;
+  z-index: 9999;
+  display: none;
+  /* Responsive for mobile */
+}
+@media (max-width: 600px) {
+  .chatbot-container-wrapper {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+  }
+  .chat-container {
+    width: 100vw !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+    height: 70vh !important;
+    min-height: 300px !important;
+  }
+}
